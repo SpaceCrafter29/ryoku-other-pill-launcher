@@ -82,6 +82,9 @@ Item {
         root.browsing = false;
         root.selected = 0;
         root.rest = Qt.point(-1, -1);
+        // files may have changed since the last time
+        root.found = [];
+        fd.asked = "";
         root.open = true;
     }
     function hide() { root.open = false; }
@@ -148,7 +151,7 @@ Item {
                 // the field keeps its place while the list grows below it
                 y: Math.round(win.height * 0.28)
                 radius: Theme.designRadius(root.fieldHeight / 2, Theme.cuts.small)
-                color: Qt.rgba(Theme.surfaceContainerLow.r, Theme.surfaceContainerLow.g, Theme.surfaceContainerLow.b, 0.96)
+                color: Qt.rgba(Theme.surfaceContainerLow.r, Theme.surfaceContainerLow.g, Theme.surfaceContainerLow.b, 0.8)
                 border.width: 1
                 border.color: Qt.rgba(Theme.outlineVariant.r, Theme.outlineVariant.g, Theme.outlineVariant.b, 0.55)
                 opacity: win.reveal
